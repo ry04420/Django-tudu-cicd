@@ -1,9 +1,9 @@
-version: "3.8"
+version: "3.9"
 
 services:
   nginx:
     build: ./nginx
-    image: nginx
+    image: custom-nginx
     container_name: "nginx_cont"
     ports:
       - "80:80"
@@ -37,7 +37,7 @@ services:
 
   db:
     image: mysql
-    container_name: "db_cont"
+    container_name: "mysql"
     environment:
       - MYSQL_ROOT_PASSWORD=root
       - MYSQL_DATABASE=test_db
@@ -48,9 +48,12 @@ services:
       interval: 10s
       timeout: 5s
       retries: 5
-      start_period: 60s
+    ports:
+      - "3306:3306"
     networks:
       - notes-app-nw
 
 networks:
   notes-app-nw:
+    driver: bridge
+
